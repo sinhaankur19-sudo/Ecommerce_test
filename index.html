@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+    dataLayer.push({
+      event: 'add_to_cart',
+      ecommerce: {
+        currency: 'INR',
+        value: product.price,
+        items: [{
+          item_name: product.name,
+          item_id: product.id,
+          price: product.price
+        }]
+      }
+    });
+  }
+
+  function updateCart() {
+    cartItems.innerHTML = '';
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+      count += item.quantity;
+
+      cartItems.innerHTML += `
+        <div class="cart-item">
+          <img src="${item.image}">
+
+          <div>
+            <h4>${item.name}</h4>
+            <p>₹${item.price}</p>
+
+            <div class="qty-controls">
+              <button onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    cartCount.innerText = count;
+    cartTotal.innerText = total;
+  }
+
+  function changeQty(id, change) {
+    const item = cart.find(i => i.id === id);
+
+    item.quantity += change;
+
+    if(item.quantity <= 0) {
+      cart = cart.filter(i => i.id !== id);
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    updateCart();
+  }
+
+  function toggleCart() {
+    document.getElementById('cartSidebar').classList.toggle('active');
+  }
+
+  function filterProducts(category) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    event.target.classList.add('active');
+
+    if(category === 'all') {
+      renderProducts(products);
+</html>
